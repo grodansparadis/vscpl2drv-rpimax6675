@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.3-alpha - 2026-12-16
+
+First alpha of the rewritten driver: tested with simulated hardware only, not yet on a Raspberry Pi with real hardware.
+
 - The driver is rewritten for Linux on the Raspberry Pi (32-bit and 64-bit) and other Linux computers. It uses the kernel's spidev interface instead of wiringPi/pigpio.
 - MAX6675 converters are found by themselves (autodetect), or listed in `sensors` with index, zone, subzone and a calibration offset.
 - Readings at the configured `interval` and in the configured `unit` (C, K or F), as CLASS1.MEASUREMENT (float, string or normalized), CLASS1.MEASUREMENT32/64, CLASS1.MEASUREZONE, CLASS2.MEASUREMENT_FLOAT or CLASS2.MEASUREMENT_STR.
