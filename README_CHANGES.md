@@ -7,6 +7,13 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- The driver is rewritten for Linux on the Raspberry Pi (32-bit and 64-bit) and other Linux computers. It uses the kernel's spidev interface instead of wiringPi/pigpio.
+- MAX6675 converters are found by themselves (autodetect), or listed in `sensors` with index, zone, subzone and a calibration offset.
+- Readings at the configured `interval` and in the configured `unit` (C, K or F), as CLASS1.MEASUREMENT (float, string or normalized), CLASS1.MEASUREMENT32/64, CLASS1.MEASUREZONE, CLASS2.MEASUREMENT_FLOAT or CLASS2.MEASUREMENT_STR.
+- An open thermocouple or a converter that stops answering is reported with CLASS1.ERROR hardware error.
+- JSON configuration (the old XML configuration is gone), spdlog logging.
+- CMake build with the VSCP code, spdlog and nlohmann/json fetched by CMake (the vscp submodule is gone), Debian packages for amd64, arm64 and armhf, and a test with simulated converters.
+- docsify manual with a PDF, and a man page.
 - The vscp submodule (vscp) points to the latest vscp master (d75d4f5c6)
 - Added submosule (4cfb1ca)
 - Transfered from main repository (9127b28)
